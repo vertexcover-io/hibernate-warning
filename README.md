@@ -8,8 +8,7 @@ away when you plug in.
 
 Needs macOS 13 or later, on Apple silicon or Intel.
 
-1. Download `hibernate-warning.dmg` from the
-   [releases page](https://github.com/vertexcover-io/vibe-tools/releases?q=hibernate-warning).
+1. Download [hibernate-warning.dmg](https://github.com/kgritesh/hibernate-warning/releases/latest/download/hibernate-warning.dmg).
 2. Open it and drag **Hibernate Warning** into Applications.
 3. Open the app. macOS blocks it the first time, because it is not notarized by Apple.
 4. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
@@ -30,5 +29,10 @@ It starts at login from then on. The menu bar icon lets you change the warning l
 
 `./build.sh 1.0.0` makes `build/hibernate-warning.dmg`. It needs Xcode or its command line tools.
 
-Pushing a tag named `hibernate-warning-vVERSION`, such as `hibernate-warning-v1.0.0`, builds the DMG
-on GitHub and publishes it as a release.
+To release, open **Actions → Release → Run workflow** on GitHub. Choose patch, minor or major, or type
+an exact version. GitHub builds the DMG and publishes the release. From a terminal:
+
+```bash
+gh workflow run release.yml -f bump=patch
+gh workflow run release.yml -f version=1.2.0
+```

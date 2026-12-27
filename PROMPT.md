@@ -40,3 +40,7 @@ Model / agent: Claude Opus 5.6 via Claude Code.
    > How to package and release this as an app that can be used by anyone using a mac
 
    > Free. No make it as part of vibe-coding replace this including a github release generating dmg
+9. The app moved here from vertexcover-io/vibe-tools, with a release workflow started by hand:
+
+   > Move this to its own personal repo and create a release workflow allow to select version and then
+   > build the dmg automatically

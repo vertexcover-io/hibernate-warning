@@ -1,0 +1,73 @@
+name: Release
+run-name: Release ${{ inputs.version || inputs.bump }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which part of the version to raise
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+      version:
+        description: Or type an exact version, such as 1.2.0
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: macos-26
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Pick version
+        env:
+          BUMP: ${{ inputs.bump }}
+          EXACT: ${{ inputs.version }}
+        run: |
+          latest=$(git tag --list 'v*' --sort=-v:refname | sed -n 1p)
+          IFS=. read -r major minor patch <<< "${latest#v}"
+          case "$BUMP" in
+            major) next="$((major + 1)).0.0" ;;
+            minor) next="$((major)).$((minor + 1)).0" ;;
+            patch) next="$((major)).$((minor)).$((patch + 1))" ;;
+          esac
+          version="${EXACT:-$next}"
+          version="${version#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::'$version' is not a version like 1.2.0"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "::error::v$version is already released"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build DMG
+        run: ./build.sh "$VERSION"
+
+      - name: Publish release
+        run: |
+          cat > build/notes.md <<'NOTES'
+          Needs macOS 13 or later, on Apple silicon or Intel.
+
+          1. Open the DMG and drag **Hibernate Warning** into Applications.
+          2. Open the app. macOS blocks it the first time, because it is not notarized by Apple.
+          3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
+          NOTES
+          gh release create "v$VERSION" build/hibernate-warning.dmg \
+            --target "$GITHUB_SHA" \
+            --title "Hibernate Warning $VERSION" \
+            --notes-file build/notes.md \
+            --generate-notes
