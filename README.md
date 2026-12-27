@@ -19,12 +19,8 @@ to plug in or save your work.
 ## Install
 
 1. Open the DMG and drag **Hibernate Warning** into Applications.
-2. Open the app. macOS will block it the first time.
+2. Open the app. macOS will block it the first time, because it is not notarized by Apple.
 3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
-
-macOS blocks it because the app is not notarized, which needs a paid Apple developer account. The
-source is one file, [hibernate-warning.swift](hibernate-warning.swift), so you can read it or
-[build it yourself](#build-it-yourself).
 
 To check that it works, click the battery icon in the menu bar and choose **Test for 10 seconds**.
 
@@ -42,9 +38,7 @@ Quit and the warning level are locked while a real warning is showing.
 
 ## Good to know
 
-- **The time is an estimate.** macOS does not say when it will hibernate. On the Mac this was built
-  for, it slept at 1% and lost about 1% every 4 minutes. If your warning comes too late, choose a
-  higher level.
+- **The time is an estimate.** macOS does not say when it will hibernate.
 - **The sound follows your volume.** A muted Mac shows the box without a sound.
 - **It stays on your Mac.** The app makes no network requests.
 
