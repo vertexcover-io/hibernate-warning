@@ -44,3 +44,7 @@ Model / agent: Claude Opus 5.6 via Claude Code.
 
    > Move this to its own personal repo and create a release workflow allow to select version and then
    > build the dmg automatically
+
+10. The README was rewritten:
+
+    > remove it from vibe-tools, with only a link. Improve README.md of this tool.
