@@ -5,7 +5,7 @@ to plug in or save your work.
 
 <img src="screenshot.png" alt="A dark box that says: Plug in now! Battery at 2%. Your Mac will hibernate in about 2-3 minutes. Save your work." width="480">
 
-**[Download for Mac](https://github.com/kgritesh/hibernate-warning/releases/latest/download/hibernate-warning.dmg)**
+**[Download for Mac](https://github.com/vertexcover-io/hibernate-warning/releases/latest/download/hibernate-warning.dmg)**
 (free, macOS 13 or later, Apple silicon and Intel)
 
 ## What it does
@@ -55,7 +55,7 @@ To uninstall, turn off **Start at login**, quit, and move the app to the Trash.
 You need Xcode or its command line tools.
 
 ```bash
-git clone https://github.com/kgritesh/hibernate-warning.git
+git clone https://github.com/vertexcover-io/hibernate-warning.git
 cd hibernate-warning
 ./build.sh 1.0.0
 ```
